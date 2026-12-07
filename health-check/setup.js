@@ -100,6 +100,12 @@ const emailDesign = {
     row([block('image', { src: logoUrl, alt: 'CaptureDoc', href: cta, width: 220 }, { padding: '26px 28px 18px 28px', align: 'center' })]),
     row([block('image', { src: heroUrl, alt: 'An office buried in paper files', href: cta, width: 600 }, { padding: '0', align: 'center' })]),
     row([
+      block('text', { html: '<div dir="rtl" style="text-align:center;font-size:19px;line-height:1.7;color:#ffffff;font-weight:700">هدية العام الجديد لأول ١٠ مؤسسات</div>' }, { padding: '18px 24px 0 24px', align: 'center' }),
+      block('text', { html: '<div dir="rtl" style="text-align:center;font-size:15px;line-height:1.7;color:#ffffff;font-weight:400">أول ١٠ مؤسسات تُكمل فحص صحة الأرشيف تحصل على هدية من CaptureDoc.</div>' }, { padding: '2px 24px 0 24px', align: 'center' }),
+      block('text', { html: '<div dir="ltr" style="text-align:center;font-size:18px;line-height:1.5;color:#ffffff;font-weight:700">A New Year gift for the first 10 organizations</div>' }, { padding: '12px 24px 0 24px', align: 'center' }),
+      block('text', { html: '<div dir="ltr" style="text-align:center;font-size:15px;line-height:1.5;color:#ffffff;font-weight:400">The first 10 organizations to complete the Health Check receive a gift from CaptureDoc.</div>' }, { padding: '2px 24px 18px 24px', align: 'center' })
+    ], RED),
+    row([
       block('text', ar('كل عام وأنتم بخير', 15, RED, '700'), { padding: '28px 28px 0 28px', align: 'right' }),
       block('text', ar('اجعل ٢٠٢٧ آخر عام للورق', 26, INK, '700'), { padding: '4px 28px 0 28px', align: 'right' }),
       block('text', ar('{{first_name|عميلنا العزيز}}، نتمنى لكم ولفريقكم عامًا ناجحًا.<br>إن كانت الملفات الورقية ما زالت تملأ دواليبكم، فهذا العام فرصة للتغيير. تُرقمن CaptureDoc مستنداتكم داخل مقرّكم، ويقرأ الذكاء الاصطناعي كل صفحة، مطبوعة أو بخط اليد، ليبحث فيها فريقكم ويسألها مباشرة.', 16, INK, '400'), { padding: '10px 28px 0 28px', align: 'right' }),
@@ -114,7 +120,7 @@ const emailDesign = {
       block('text', en('Answer five questions and see how many pages you hold. It takes two minutes.', 16, MUTED, '400'), { padding: '8px 28px 0 28px', align: 'left' }),
       button('Size your archive', 'left')
     ]),
-    row([block('spacer', { height: 22 })]),
+    row([block('text', { html: '<div style="text-align:center;font-size:12.5px;line-height:1.7;color:#5A5F66"><span dir="rtl">هدية واحدة لكل مؤسسة، وفق سياسة الهدايا لدى مؤسستكم. ينتهي العرض في ٣١ يناير ٢٠٢٧.</span><br>One gift per organization, subject to your organization&#39;s gift policy. Offer ends 31 January 2027.</div>' }, { padding: '22px 28px 22px 28px', align: 'center' })]),
     row([block('footer', { html: '<div>{{organization.name}} &middot; {{organization.address}}<br><a href="{{unsubscribe_url}}" style="color:#ffffff">Unsubscribe</a> &middot; <a href="{{unsubscribe_url}}" style="color:#ffffff">إلغاء الاشتراك</a> &middot; <a href="{{webversion_url}}" style="color:#ffffff">View in browser</a></div>' },
       { padding: '20px 28px', align: 'center', color: '#D7D9DD', fontSize: 12 })], INK)
   ]

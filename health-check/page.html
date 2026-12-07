@@ -41,6 +41,19 @@ body>img[src*="/view.gif"]{position:fixed!important;left:0!important;top:0!impor
 </header></div>
 
 <style>
+.gift{background:var(--accent);color:#FFFFFF}
+.gift-in{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:11px;font-size:15.5px;font-weight:500}
+.gift b{flex:none;font-family:var(--display);font-weight:800;font-size:13px;background:#FFFFFF;color:var(--accent);padding:3px 12px;border-radius:999px}
+.gift small{flex-basis:100%;font-size:12.5px;font-weight:400;opacity:.92}
+.gift-note{font-size:14px;font-weight:500;border:1.5px solid var(--brand);border-radius:8px;padding:10px 12px;margin-block-start:16px}
+</style>
+<div class="gift"><div class="wrap gift-in">
+  <b data-i18n="giftTitle">New Year gift</b>
+  <span data-i18n="giftText">The first 10 organizations to complete the Health Check receive a gift from CaptureDoc.</span>
+  <small data-i18n="giftTerms">One gift per organization, subject to your organization's gift policy. Offer ends 31 January 2027.</small>
+</div></div>
+
+<style>
 .hero{padding-block:44px 60px;background:var(--surface);border-block-end:1px solid var(--line)}
 .eyebrow{font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 [dir="rtl"] .eyebrow{letter-spacing:0}
@@ -161,11 +174,10 @@ select:hover,input:hover{border-color:var(--muted)}
     <fieldset>
       <legend><i class="num" data-n="2">2</i><span data-i18n="q2">How much paper do you hold?</span></legend>
       <p class="hint" data-i18n="q2hint">Count in the units you know. We convert them to pages.</p>
-      <span class="example" id="example-note" data-i18n="exampleNote">Example figures. Replace them with yours.</span>
       <div class="vols">
-        <div><label for="cabinets" data-i18n="cab">Filing cabinets (4 drawers)</label><input class="num" id="cabinets" name="cabinets" type="number" inputmode="numeric" min="0" step="1" value="12"><small id="cab-hint"></small></div>
-        <div><label for="boxes" data-i18n="box">Archive boxes</label><input class="num" id="boxes" name="boxes" type="number" inputmode="numeric" min="0" step="1" value="80"><small id="box-hint"></small></div>
-        <div><label for="files" data-i18n="file">Lever-arch files</label><input class="num" id="files" name="files" type="number" inputmode="numeric" min="0" step="1" value="300"><small id="file-hint"></small></div>
+        <div><label for="cabinets" data-i18n="cab">Filing cabinets (4 drawers)</label><input class="num" id="cabinets" name="cabinets" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><small id="cab-hint"></small></div>
+        <div><label for="boxes" data-i18n="box">Archive boxes</label><input class="num" id="boxes" name="boxes" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><small id="box-hint"></small></div>
+        <div><label for="files" data-i18n="file">Lever-arch files</label><input class="num" id="files" name="files" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><small id="file-hint"></small></div>
       </div>
     </fieldset>
 
@@ -273,6 +285,7 @@ select:hover,input:hover{border-color:var(--muted)}
         <label class="consent" for="consent"><input id="consent" name="consent" type="checkbox"><span data-i18n="consent">I agree that CaptureDoc may contact me by email and phone about document digitization services. I can unsubscribe at any time.</span></label>
         <span class="err" id="err-consent"></span>
         <span class="err" id="err-form"></span>
+        <p class="gift-note" data-i18n="giftNote">Be among the first 10 organizations and receive a New Year gift.</p>
         <button class="go" id="submit" type="submit" data-i18n="submit">Show my full estimate</button>
       </form>
     </div>
@@ -420,6 +433,9 @@ const WORDS = {
     a5t: 'Document validation', a5d: 'Checks every file for completeness and flags missing or expired documents.',
     a6t: 'Smart search and summaries', a6d: 'Finds documents by meaning, not only exact words, and sums up long files in a few lines.',
     aiPrivateT: 'Private by design', aiPrivateD: 'The AI can run on your own servers with no internet connection, so your data stays inside your organization.',
+    giftTitle: 'New Year gift', giftText: 'The first 10 organizations to complete the Health Check receive a gift from CaptureDoc.',
+    giftTerms: "One gift per organization, subject to your organization's gift policy. Offer ends 31 January 2027.",
+    giftNote: 'Be among the first 10 organizations and receive a New Year gift.',
     whyTitle: 'Why organizations choose on-site digitization',
     w1t: 'Nothing leaves your building', w1d: 'Our team and scanners come to you. Originals stay under your control every night.',
     w2t: 'Built for large volumes', w2d: '97 specialists run production centres for financial and healthcare archives.',
@@ -466,6 +482,9 @@ const WORDS = {
     a5t: 'التحقق من المستندات', a5d: 'يتأكد من اكتمال كل ملف وينبّه إلى المستندات الناقصة أو المنتهية.',
     a6t: 'بحث ذكي وملخصات', a6d: 'يجد المستند بالمعنى لا بالكلمة المطابقة فقط، ويلخّص الملفات الطويلة في سطور قليلة.',
     aiPrivateT: 'خصوصية من الأساس', aiPrivateD: 'يمكن تشغيل الذكاء الاصطناعي على خوادمكم دون اتصال بالإنترنت، فتبقى بياناتكم داخل مؤسستكم.',
+    giftTitle: 'هدية العام الجديد', giftText: 'أول ١٠ مؤسسات تُكمل فحص صحة الأرشيف تحصل على هدية من CaptureDoc.',
+    giftTerms: 'هدية واحدة لكل مؤسسة، وفق سياسة الهدايا لدى مؤسستكم. ينتهي العرض في ٣١ يناير ٢٠٢٧.',
+    giftNote: 'كن ضمن أول ١٠ مؤسسات واحصل على هدية العام الجديد.',
     whyTitle: 'لماذا تختار المؤسسات الرقمنة داخل المقر',
     w1t: 'لا شيء يغادر مبناكم', w1d: 'فريقنا وأجهزتنا تأتي إليكم، والأصول تبقى تحت سيطرتكم كل ليلة.',
     w2t: 'مصمَّم للأحجام الكبيرة', w2d: '٩٧ أخصائيًا يديرون مراكز إنتاج لأرشيفات مالية وصحية.',
@@ -478,7 +497,6 @@ const WORDS = {
 const $ = id => document.getElementById(id);
 let lang = 'en';
 let done = false;
-let touched = false;
 const errors = {};
 
 function pickLang() {
@@ -512,7 +530,6 @@ function render() {
   $('cab-hint').textContent = t('each')(fmt(CONFIG.PAGES.cabinet));
   $('box-hint').textContent = t('each')(fmt(CONFIG.PAGES.box));
   $('file-hint').textContent = t('each')(fmt(CONFIG.PAGES.file));
-  $('example-note').hidden = touched;
 
   const est = estimate(readInput(), CONFIG);
   $('pages-out').textContent = est.pages ? '≈\u00A0' + fmt(est.pages) : fmt(0);
@@ -540,7 +557,6 @@ function sweep() {
 }
 
 $('questions').addEventListener('input', ev => {
-  if (['cabinets', 'boxes', 'files'].includes(ev.target.id)) touched = true;
   render(); sweep();
 });
 $('questions').addEventListener('submit', ev => ev.preventDefault());
