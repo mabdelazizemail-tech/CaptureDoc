@@ -98,18 +98,19 @@ const emailDesign = {
   settings: { width: 600, backgroundColor: '#F4F5F7', contentBackground: '#ffffff', fontFamily: FONT, textColor: INK, linkColor: RED, fontSize: 16, lineHeight: 1.7, borderRadius: 12, preheader: '' },
   rows: [
     row([block('image', { src: logoUrl, alt: 'CaptureDoc', href: cta, width: 220 }, { padding: '26px 28px 18px 28px', align: 'center' })]),
-    row([block('image', { src: heroUrl, alt: 'An office buried in paper files', href: cta, width: 600 }, { padding: '0', align: 'center' })]),
     row([
-      block('text', { html: '<div dir="rtl" style="text-align:center;font-size:19px;line-height:1.7;color:#ffffff;font-weight:700">هدية العام الجديد لأول ١٠ مؤسسات</div>' }, { padding: '18px 24px 0 24px', align: 'center' }),
-      block('text', { html: '<div dir="rtl" style="text-align:center;font-size:15px;line-height:1.7;color:#ffffff;font-weight:400">أول ١٠ مؤسسات تُكمل فحص صحة الأرشيف تحصل على هدية من CaptureDoc.</div>' }, { padding: '2px 24px 0 24px', align: 'center' }),
-      block('text', { html: '<div dir="ltr" style="text-align:center;font-size:18px;line-height:1.5;color:#ffffff;font-weight:700">A New Year gift for the first 10 organizations</div>' }, { padding: '12px 24px 0 24px', align: 'center' }),
-      block('text', { html: '<div dir="ltr" style="text-align:center;font-size:15px;line-height:1.5;color:#ffffff;font-weight:400">The first 10 organizations to complete the Health Check receive a gift from CaptureDoc.</div>' }, { padding: '2px 24px 18px 24px', align: 'center' })
+      block('text', { html: '<div dir="rtl" style="text-align:center;font-size:13px;line-height:1.6;color:#ffffff;font-weight:700;letter-spacing:0">عرض العام الجديد &nbsp;&middot;&nbsp; NEW YEAR OFFER</div>' }, { padding: '20px 24px 0 24px', align: 'center' }),
+      block('text', { html: '<div dir="rtl" style="text-align:center;font-size:26px;line-height:1.5;color:#ffffff;font-weight:700">هدية لأول ١٠ مؤسسات</div>' }, { padding: '6px 24px 0 24px', align: 'center' }),
+      block('text', { html: '<div dir="ltr" style="text-align:center;font-size:24px;line-height:1.35;color:#ffffff;font-weight:700">A gift for the first 10 organizations</div>' }, { padding: '2px 24px 0 24px', align: 'center' }),
+      block('text', { html: '<div style="text-align:center;font-size:15px;line-height:1.7;color:#ffffff;font-weight:400"><span dir="rtl">أول ١٠ مؤسسات تُكمل فحص صحة الأرشيف قبل ٣١ يناير ٢٠٢٧ تحصل على هدية العام الجديد من CaptureDoc.</span><br>The first 10 organizations to complete the Health Check by 31 January 2027 receive a New Year gift from CaptureDoc.</div>' }, { padding: '10px 24px 0 24px', align: 'center' }),
+      block('button', { text: 'ابدأ الآن  ·  Start now', href: cta, backgroundColor: '#ffffff', textColor: RED, borderRadius: 8, padding: '12px 26px', fontSize: 16, fontWeight: '700' }, { padding: '16px 24px 22px 24px', align: 'center' })
     ], RED),
+    row([block('image', { src: heroUrl, alt: 'An office buried in paper files', href: cta, width: 600 }, { padding: '0', align: 'center' })]),
     row([
       block('text', ar('كل عام وأنتم بخير', 15, RED, '700'), { padding: '28px 28px 0 28px', align: 'right' }),
       block('text', ar('اجعل ٢٠٢٧ آخر عام للورق', 26, INK, '700'), { padding: '4px 28px 0 28px', align: 'right' }),
       block('text', ar('{{first_name|عميلنا العزيز}}، نتمنى لكم ولفريقكم عامًا ناجحًا.<br>إن كانت الملفات الورقية ما زالت تملأ دواليبكم، فهذا العام فرصة للتغيير. تُرقمن CaptureDoc مستنداتكم داخل مقرّكم، ويقرأ الذكاء الاصطناعي كل صفحة، مطبوعة أو بخط اليد، ليبحث فيها فريقكم ويسألها مباشرة.', 16, INK, '400'), { padding: '10px 28px 0 28px', align: 'right' }),
-      block('text', ar('أجب عن خمسة أسئلة واعرف كم صفحة لديكم. دقيقتان فقط.', 16, MUTED, '400'), { padding: '8px 28px 0 28px', align: 'right' }),
+      block('text', ar('أجب عن خمسة أسئلة واعرف كم صفحة لديكم. دقيقتان فقط، وقد تكون مؤسستكم من أول ١٠ تحصل على هدية العام الجديد.', 16, MUTED, '400'), { padding: '8px 28px 0 28px', align: 'right' }),
       button('اعرف حجم أرشيفك', 'right')
     ]),
     row([block('divider', { color: '#DDE0E4', thickness: 1, width: 100 }, { padding: '20px 28px 0 28px' })]),
@@ -117,7 +118,7 @@ const emailDesign = {
       block('text', en('Happy New Year', 14, RED, '700'), { padding: '22px 28px 0 28px', align: 'left' }),
       block('text', en('Make 2027 your last year of paper', 24, INK, '700'), { padding: '4px 28px 0 28px', align: 'left' }),
       block('text', en('{{first_name|Dear customer}}, we wish you and your team a successful 2027.<br>If paper files still fill your cabinets, this can be the year that changes. CaptureDoc digitizes your documents inside your own premises, and our AI reads every page, typed or handwritten, so your team can search it and ask it questions.', 16, INK, '400'), { padding: '10px 28px 0 28px', align: 'left' }),
-      block('text', en('Answer five questions and see how many pages you hold. It takes two minutes.', 16, MUTED, '400'), { padding: '8px 28px 0 28px', align: 'left' }),
+      block('text', en('Answer five questions and see how many pages you hold. It takes two minutes, and your organization could be among the first 10 to receive our New Year gift.', 16, MUTED, '400'), { padding: '8px 28px 0 28px', align: 'left' }),
       button('Size your archive', 'left')
     ]),
     row([block('text', { html: '<div style="text-align:center;font-size:12.5px;line-height:1.7;color:#5A5F66"><span dir="rtl">هدية واحدة لكل مؤسسة، وفق سياسة الهدايا لدى مؤسستكم. ينتهي العرض في ٣١ يناير ٢٠٢٧.</span><br>One gift per organization, subject to your organization&#39;s gift policy. Offer ends 31 January 2027.</div>' }, { padding: '22px 28px 22px 28px', align: 'center' })]),
@@ -125,8 +126,8 @@ const emailDesign = {
       { padding: '20px 28px', align: 'center', color: '#D7D9DD', fontSize: 12 })], INK)
   ]
 };
-const campaignBody = { name: CAMPAIGN, subject: 'كل عام وأنتم بخير | Make 2027 your last year of paper',
-  preview_text: 'خمسة أسئلة لتعرف حجم أرشيفك. Five questions to size your archive.', editor: 'builder', design: emailDesign };
+const campaignBody = { name: CAMPAIGN, subject: 'هدية العام الجديد لأول ١٠ مؤسسات | A New Year gift for the first 10 organizations',
+  preview_text: 'خمسة أسئلة في دقيقتين. Five questions, two minutes, and 2027 can be your last year of paper.', editor: 'builder', design: emailDesign };
 const found = (await api('GET', '/api/campaigns?q=' + encodeURIComponent(CAMPAIGN))).items.find(c => c.name === CAMPAIGN);
 if (found && found.status !== 'draft') out.steps.push(`campaign: left alone (status ${found.status})`);
 else if (found) { await api('PATCH', `/api/campaigns/${found.id}`, campaignBody); out.campaignId = found.id; out.steps.push('campaign: draft updated'); }
