@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive Health Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: white and near-black with the logo red as the only accent. One bold object, the black result card. Single light theme by choice, so the logo always sits on white. */
+:root{color-scheme:light;--paper:#F4F5F7;--surface:#FFFFFF;--ink:#0B0B0C;--muted:#5A5F66;--line:#DDE0E4;--accent:#D90023;--accent-ink:#FFFFFF;--brand:#FD0029;--focus:#1F6FEB;--danger:#B3001B;--card:#0B0B0C;--card-ink:#FFFFFF;--card-danger:#FF8F9E;
+--display:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif;--body:'IBM Plex Sans','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+body>img[src*="/view.gif"]{position:fixed!important;left:0!important;top:0!important;opacity:0;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.masthead{background:var(--surface);border-block-end:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:block;height:32px;width:auto;max-width:100%}
+@media (max-width:480px){.logo{height:26px}.brand-sub{display:none}}
+.brand-sub{color:var(--muted);font-size:14px}
+.lang{font:600 14px var(--body);color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--paper)}
+</style>
+<div class="masthead"><header class="wrap top">
+  <div class="brand"><img class="logo" src="logo.png" alt="CaptureDoc" width="852" height="132"><span class="brand-sub" data-i18n="brandSub">Document digitization</span></div>
+  <button class="lang" id="lang-toggle" type="button" lang="ar">العربية</button>
+</header></div>
+
+<style>
+.hero{padding-block:44px 60px;background:var(--surface);border-block-end:1px solid var(--line)}
+.eyebrow{font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+[dir="rtl"] .eyebrow{letter-spacing:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.cta{display:inline-block;margin-block-start:26px;font:600 16px var(--display);color:var(--accent-ink);background:var(--accent);border-radius:10px;padding:13px 24px;text-decoration:none}
+.cta:hover{filter:brightness(.9)}
+.hero-art{margin:0}
+.hero-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:80% 50%;border-radius:14px}
+@media (max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}.hero-art img{aspect-ratio:16/9;object-position:center}}
+.hero h1{position:relative;display:inline-block;font-weight:800;font-size:clamp(36px,5.2vw,64px);letter-spacing:-.03em;margin-block:14px 18px;max-width:13ch}
+[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.3}
+.hero h1::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;border-radius:2px;background:var(--accent);box-shadow:0 0 26px 7px color-mix(in srgb,var(--accent) 55%,transparent);opacity:0;animation:scan 1.8s .35s ease-in-out 1}
+@keyframes scan{0%{inset-inline-start:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{inset-inline-start:100%;opacity:0}}
+.lede{font-size:19px;max-width:60ch;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
+.facts li{font-weight:500;font-size:14.5px;background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--brand);padding:8px 14px;border-radius:4px}
+</style>
+<section class="hero">
+  <div class="wrap hero-grid">
+   <div class="hero-copy">
+    <p class="eyebrow" data-i18n="eyebrow">Make 2027 your last year of paper</p>
+    <h1 data-i18n="h1">Turn paper into answers with AI.</h1>
+    <p class="lede" data-i18n="lede">We digitize your documents inside your own premises. Then AI reads every page, typed or handwritten, in Arabic and English, so your team can search it, extract its data and ask it questions. Start with five questions about your documents.</p>
+    <ul class="facts">
+      <li data-i18n="fact1">AI OCR for typed and handwritten text</li>
+      <li data-i18n="fact2">Chat with your documents</li>
+      <li data-i18n="fact3">Arabic and English</li>
+      <li data-i18n="fact4">Originals never leave your site</li>
+    </ul>
+    <a class="cta" id="hero-cta" href="#check" data-i18n="heroCta">Start the Health Check</a>
+   </div>
+   <figure class="hero-art"><img src="hero.jpg" width="1600" height="893" data-i18n-alt="heroAlt" alt="Office staff surrounded by stacks of paper files and archive boxes"></figure>
+  </div>
+</section>
+
+<style>
+.ai{background:var(--card);color:var(--card-ink);padding-block:52px}
+.ai .eyebrow{color:var(--brand)}
+.ai h2{font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;max-width:24ch;margin-block:12px}
+[dir="rtl"] .ai h2{letter-spacing:0;line-height:1.35}
+.ai-sub{max-width:60ch;font-size:17px;color:color-mix(in srgb,var(--card-ink) 78%,transparent);margin-block-end:32px}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+@media (max-width:860px){.ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.ai-grid{grid-template-columns:minmax(0,1fr)}}
+.ai-grid li{border:1px solid color-mix(in srgb,var(--card-ink) 20%,transparent);border-radius:12px;padding:22px 20px}
+.ai svg{display:block;width:30px;height:30px;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ai-grid h3{font-weight:600;font-size:18px;margin-block:14px 8px}
+.ai-grid p,.ai-private p{font-size:15px;color:color-mix(in srgb,var(--card-ink) 78%,transparent)}
+.ai-private{display:flex;gap:16px;align-items:flex-start;margin-block-start:16px;border:1px solid var(--brand);border-radius:12px;padding:20px}
+.ai-private h3{font-weight:600;font-size:18px;margin-block-end:6px}
+</style>
+<section class="ai">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="aiEyebrow">Beyond scanning</p>
+    <h2 data-i18n="aiTitle">AI that puts your documents to work</h2>
+    <p class="ai-sub" data-i18n="aiSub">Scanning is the first step. Our AI services turn every page into information your teams can use.</p>
+    <ul class="ai-grid">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 10h8M8 14h5"/></svg><h3 data-i18n="a1t">AI-powered OCR</h3><p data-i18n="a1d">Reads typewritten and handwritten text, in Arabic and English.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 9h8M8 12h5"/></svg><h3 data-i18n="a2t">Chat with your documents</h3><p data-i18n="a2d">Ask a question in plain language and get the answer with its source page.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM8 13h8"/></svg><h3 data-i18n="a3t">Automatic classification</h3><p data-i18n="a3d">Recognizes each document type and files it in the right place.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg><h3 data-i18n="a4t">Data extraction</h3><p data-i18n="a4d">Pulls names, numbers and dates into structured fields and sends them to your systems.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.500-7-4.5-7-9V6zM9 12l2 2 4-4"/></svg><h3 data-i18n="a5t">Document validation</h3><p data-i18n="a5d">Checks every file for completeness and flags missing or expired documents.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4 4"/></svg><h3 data-i18n="a6t">Smart search and summaries</h3><p data-i18n="a6d">Finds documents by meaning, not only exact words, and sums up long files in a few lines.</p></li>
+    </ul>
+    <div class="ai-private">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 14.5v2"/></svg>
+      <div><h3 data-i18n="aiPrivateT">Private by design</h3><p data-i18n="aiPrivateD">The AI can run on your own servers with no internet connection, so your data stays inside your organization.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.check{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start;padding-block:44px 64px}
+@media (max-width:880px){.check{grid-template-columns:minmax(0,1fr)}}
+.folder{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;border-start-start-radius:0;padding:26px 24px 28px;margin-block-start:38px}
+.folder-tab{position:absolute;inset-block-end:100%;inset-inline-start:-1px;display:flex;gap:12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-block-end:0;border-radius:10px 10px 0 0;padding:9px 18px 7px}
+.folder-tab b{font-family:var(--display);font-weight:600;font-size:15px}
+.folder-tab span{font-size:13px;color:var(--muted)}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+fieldset:last-of-type{margin-block-end:0}
+legend{display:flex;gap:10px;align-items:baseline;padding:0;font-family:var(--display);font-weight:600;font-size:17px;margin-block-end:6px}
+legend i{font-style:normal;font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent);min-width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;flex:none}
+.hint{font-size:14px;color:var(--muted);margin-block-end:12px}
+.example{display:inline-block;font-size:12.5px;font-weight:500;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:2px 8px;margin-block-end:12px}
+select,input[type="text"],input[type="email"],input[type="tel"],input[type="number"]{width:100%;font:500 16px var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:11px 12px}
+select:hover,input:hover{border-color:var(--muted)}
+.vols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+@media (max-width:560px){.vols{grid-template-columns:minmax(0,1fr)}}
+.vols label{display:block;font-weight:500;font-size:14.5px;margin-block-end:6px}
+.vols small{display:block;font-size:12.5px;color:var(--muted);margin-block-start:5px}
+.vols input{font-family:var(--display);font-weight:600;font-size:20px;direction:ltr;text-align:start}
+[dir="rtl"] .vols input{text-align:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:block;font-weight:500;font-size:14.5px;border:1.5px solid var(--line);border-radius:999px;padding:8px 15px;background:var(--surface)}
+.chip input:hover+span{border-color:var(--muted)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+</style>
+<main class="wrap check" id="check">
+  <form class="folder" id="questions" novalidate>
+    <div class="folder-tab"><b data-i18n="tab">Archive Health Check</b><span data-i18n="tabMeta">5 questions · 2 minutes</span></div>
+
+    <fieldset>
+      <legend><i class="num" data-n="1">1</i><label for="sector" data-i18n="q1">Your sector</label></legend>
+      <select id="sector" name="sector">
+        <option value="healthcare" data-i18n="secHealth">Healthcare</option>
+        <option value="realestate" data-i18n="secReal">Real estate development</option>
+        <option value="insurance" data-i18n="secIns">Insurance</option>
+        <option value="manufacturing" data-i18n="secMan">Manufacturing</option>
+        <option value="university" data-i18n="secUni">University or education</option>
+        <option value="law" data-i18n="secLaw">Law firm</option>
+        <option value="other" data-i18n="secOther">Other</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend><i class="num" data-n="2">2</i><span data-i18n="q2">How much paper do you hold?</span></legend>
+      <p class="hint" data-i18n="q2hint">Count in the units you know. We convert them to pages.</p>
+      <span class="example" id="example-note" data-i18n="exampleNote">Example figures. Replace them with yours.</span>
+      <div class="vols">
+        <div><label for="cabinets" data-i18n="cab">Filing cabinets (4 drawers)</label><input class="num" id="cabinets" name="cabinets" type="number" inputmode="numeric" min="0" step="1" value="12"><small id="cab-hint"></small></div>
+        <div><label for="boxes" data-i18n="box">Archive boxes</label><input class="num" id="boxes" name="boxes" type="number" inputmode="numeric" min="0" step="1" value="80"><small id="box-hint"></small></div>
+        <div><label for="files" data-i18n="file">Lever-arch files</label><input class="num" id="files" name="files" type="number" inputmode="numeric" min="0" step="1" value="300"><small id="file-hint"></small></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><i class="num" data-n="3">3</i><span data-i18n="q3">What kinds of documents?</span></legend>
+      <p class="hint" data-i18n="q3hint">Choose all that apply.</p>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" id="t-standard" name="types" value="standard" checked><span data-i18n="tStandard">Standard A4 files</span></label>
+        <label class="chip"><input type="checkbox" id="t-bound" name="types" value="bound"><span data-i18n="tBound">Bound books and registers</span></label>
+        <label class="chip"><input type="checkbox" id="t-large" name="types" value="large"><span data-i18n="tLarge">Large-format drawings</span></label>
+        <label class="chip"><input type="checkbox" id="t-fragile" name="types" value="fragile"><span data-i18n="tFragile">Old or fragile papers</span></label>
+        <label class="chip"><input type="checkbox" id="t-mixed" name="types" value="mixed"><span data-i18n="tMixed">Mixed sizes in one file</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><i class="num" data-n="4">4</i><span data-i18n="q4">Must the documents stay on your premises?</span></legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" id="o-yes" name="onsite" value="yes" checked><span data-i18n="oYes">Yes, on site only</span></label>
+        <label class="chip"><input type="radio" id="o-flex" name="onsite" value="flexible"><span data-i18n="oFlex">No preference</span></label>
+        <label class="chip"><input type="radio" id="o-unsure" name="onsite" value="unsure"><span data-i18n="oUnsure">Not sure yet</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><i class="num" data-n="5">5</i><span data-i18n="q5">When would you like to start?</span></legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" id="s-q1" name="start" value="2027-Q1" checked><span data-i18n="sQ1">Jan to Mar 2027</span></label>
+        <label class="chip"><input type="radio" id="s-q2" name="start" value="2027-Q2"><span data-i18n="sQ2">Apr to Jun 2027</span></label>
+        <label class="chip"><input type="radio" id="s-h2" name="start" value="2027-H2"><span data-i18n="sH2">Later in 2027</span></label>
+        <label class="chip"><input type="radio" id="s-explore" name="start" value="exploring"><span data-i18n="sExplore">Just exploring</span></label>
+      </div>
+    </fieldset>
+  </form>
+
+<style>
+.card{background:var(--card);color:var(--card-ink);border-radius:14px;padding:26px 24px 28px;position:sticky;inset-block-start:16px;margin-block-start:38px}
+@media (max-width:880px){.card{position:static;margin-block-start:0}}
+.card h2{font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--card-ink) 70%,transparent)}
+[dir="rtl"] .card h2{letter-spacing:0}
+.live{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-block:10px 6px}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(38px,5vw,52px);line-height:1.1;margin-block-start:14px;color:var(--card-ink);overflow-wrap:anywhere}
+.big-label{font-size:15px;margin-block-start:6px;color:color-mix(in srgb,var(--card-ink) 80%,transparent)}
+.stack-line{font-size:15px}
+.meter{display:flex;flex-direction:column;align-items:center;gap:6px;width:112px}
+.meter-cap{font-size:11.5px;line-height:1.25;text-align:center;color:color-mix(in srgb,var(--card-ink) 75%,transparent)}
+.meter-track{position:relative;width:46px;height:112px;border:1.5px solid color-mix(in srgb,var(--card-ink) 45%,transparent);border-block-start:3px solid var(--card-ink);border-radius:0 0 4px 4px;overflow:hidden;background:repeating-linear-gradient(to top,transparent 0 27px,color-mix(in srgb,var(--card-ink) 16%,transparent) 27px 28px)}
+.meter-fill{position:absolute;inset-inline:0;inset-block-end:0;height:0;background:repeating-linear-gradient(to top,var(--brand) 0 2px,color-mix(in srgb,var(--brand) 62%,var(--card)) 2px 3px);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.meter-track.scan::after{content:"";position:absolute;inset-inline:0;height:3px;inset-block-end:0;background:var(--card-ink);box-shadow:0 0 12px 3px var(--card-ink);animation:lift .7s ease-out 1 forwards}
+@keyframes lift{from{inset-block-end:0;opacity:1}to{inset-block-end:100%;opacity:0}}
+.rule{border:0;border-block-start:1px solid color-mix(in srgb,var(--card-ink) 22%,transparent);margin-block:22px}
+.card h3{font-weight:600;font-size:19px;margin-block-end:6px}
+.card .sub{font-size:14.5px;color:color-mix(in srgb,var(--card-ink) 80%,transparent);margin-block-end:16px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}}
+.fields .full{grid-column:1/-1}
+.fields label{display:block;font-size:13.5px;font-weight:500;margin-block-end:5px}
+.card input[type="text"],.card input[type="email"],.card input[type="tel"]{background:color-mix(in srgb,var(--card-ink) 9%,transparent);border-color:color-mix(in srgb,var(--card-ink) 32%,transparent);color:var(--card-ink);font-size:15px;padding:10px 11px}
+.card input:hover{border-color:color-mix(in srgb,var(--card-ink) 60%,transparent)}
+#email,#phone{direction:ltr;text-align:start}
+[dir="rtl"] #email,[dir="rtl"] #phone{text-align:end}
+.err{display:block;min-height:0;font-size:13px;color:var(--card-danger);margin-block-start:4px}
+.consent{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:13.5px;margin-block-start:16px}
+.consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand)}
+.go{width:100%;margin-block-start:18px;font:600 16px var(--display);color:#FFFFFF;background:var(--accent);border:0;border-radius:10px;padding:14px 18px;cursor:pointer}
+.go:hover{filter:brightness(.9)}
+.go[disabled]{opacity:.6;cursor:progress}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:color-mix(in srgb,var(--card-ink) 22%,transparent);border:1px solid color-mix(in srgb,var(--card-ink) 22%,transparent);border-radius:10px;overflow:hidden;margin-block:16px 10px}
+.metrics div{background:var(--card);padding:14px}
+.metrics .wide{grid-column:1/-1}
+.metrics dt{font-size:12.5px;color:color-mix(in srgb,var(--card-ink) 75%,transparent)}
+.metrics dd{margin:4px 0 0;font-family:var(--display);font-weight:800;font-size:26px;color:var(--card-ink);overflow-wrap:anywhere}
+.note{font-size:13px;color:color-mix(in srgb,var(--card-ink) 80%,transparent)}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:var(--card-ink);background:transparent;border:1px dashed color-mix(in srgb,var(--card-ink) 60%,transparent);border-radius:4px;padding:2px 8px;margin-block-start:8px}
+.next{margin:10px 0 0;padding-inline-start:20px;font-size:14.5px}
+.next li{margin-block-end:4px}
+.preview{font-size:13px;border:1px dashed color-mix(in srgb,var(--card-ink) 50%,transparent);border-radius:8px;padding:10px 12px;margin-block-start:16px}
+.back{margin-block-start:16px;font:600 14px var(--body);color:var(--card-ink);background:transparent;border:1.5px solid color-mix(in srgb,var(--card-ink) 50%,transparent);border-radius:999px;padding:8px 16px;cursor:pointer}
+.back:hover{border-color:var(--card-ink)}
+[hidden]{display:none!important}
+</style>
+  <aside class="card" aria-live="polite">
+    <div id="view-live">
+      <h2 data-i18n="resTitle">Your archive today</h2>
+      <div class="big num" id="pages-out"></div>
+      <div class="big-label" data-i18n="pagesLabel">estimated pages</div>
+      <div class="live">
+        <p class="stack-line" id="stack-line"></p>
+        <div class="meter" aria-hidden="true">
+          <div class="meter-cap" id="tower-cap"></div>
+          <div class="meter-track" id="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+        </div>
+      </div>
+      <hr class="rule">
+      <form id="contact" novalidate>
+        <h3 data-i18n="gateTitle">Get the full estimate</h3>
+        <p class="sub" data-i18n="gateText">Tell us where to send it and you will see the project duration, on-site team size and budget range right away.</p>
+        <div class="fields">
+          <div><label for="name" data-i18n="fName">Full name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err" id="err-name"></span></div>
+          <div><label for="org" data-i18n="fOrg">Organization</label><input id="org" name="org" type="text" autocomplete="organization"><span class="err" id="err-org"></span></div>
+          <div class="full"><label for="role" data-i18n="fRole">Job title</label><input id="role" name="role" type="text" autocomplete="organization-title"></div>
+          <div><label for="email" data-i18n="fEmail">Work email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err" id="err-email"></span></div>
+          <div><label for="phone" data-i18n="fPhone">Mobile (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label class="consent" for="consent"><input id="consent" name="consent" type="checkbox"><span data-i18n="consent">I agree that CaptureDoc may contact me by email and phone about document digitization services. I can unsubscribe at any time.</span></label>
+        <span class="err" id="err-consent"></span>
+        <span class="err" id="err-form"></span>
+        <button class="go" id="submit" type="submit" data-i18n="submit">Show my full estimate</button>
+      </form>
+    </div>
+
+    <div id="view-done" hidden>
+      <h2 data-i18n="doneTitle">Your Archive Health Check</h2>
+      <dl class="metrics">
+        <div class="wide"><dt data-i18n="mPages">Estimated pages</dt><dd class="num" id="d-pages"></dd></div>
+        <div><dt id="d-dur-label"></dt><dd class="num" id="d-dur"></dd></div>
+        <div><dt data-i18n="mTeam">Team on your site (specialists)</dt><dd class="num" id="d-team"></dd></div>
+        <div class="wide"><dt data-i18n="mBudget">Budget range (EGP)</dt><dd class="num" id="d-budget"></dd></div>
+      </dl>
+      <p class="note" data-i18n="indicative">Indicative range. The final quote follows the site visit.</p>
+      <span class="badge" id="sample-badge" data-i18n="sample" hidden>Sample rates. Replace before launch.</span>
+      <hr class="rule">
+      <h3 data-i18n="nextTitle">What happens next</h3>
+      <ol class="next">
+        <li data-i18n="next1">We call you within one working day.</li>
+        <li data-i18n="next2">A CaptureDoc lead visits your site to confirm the volume.</li>
+        <li data-i18n="next3">Qualified archives get a free on-site pilot.</li>
+      </ol>
+      <p class="preview" id="preview-note" data-i18n="preview" hidden>Preview mode. Nothing was sent. Connect the SendVault endpoint to go live.</p>
+      <button class="back" id="back" type="button" data-i18n="edit">Change my answers</button>
+    </div>
+  </aside>
+</main>
+
+<style>
+.band{background:var(--surface);border-block:1px solid var(--line);padding-block:56px}
+.band h2,.why h2{font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;max-width:22ch;margin-block-end:28px}
+[dir="rtl"] .band h2,[dir="rtl"] .why h2{letter-spacing:0;line-height:1.35}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0}
+@media (max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.three h3{font-weight:600;font-size:19px;margin-block-end:8px}
+.three p{color:var(--muted);font-size:15.5px}
+.steps li{border-block-start:3px solid var(--ink);padding-block-start:16px}
+.steps .n{display:block;font-family:var(--display);font-weight:800;font-size:15px;color:var(--accent);margin-block-end:10px}
+.why{padding-block:56px}
+.why li{border-inline-start:4px solid var(--brand);padding-inline-start:18px}
+footer{border-block-start:1px solid var(--line);padding-block:22px 34px;color:var(--muted);font-size:14px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2 data-i18n="stepsTitle">From paper to searchable in three steps</h2>
+    <ol class="three steps">
+      <li><span class="n num" data-n="1">1</span><h3 data-i18n="s1t">Archive Health Check</h3><p data-i18n="s1d">Five questions size your archive and return an estimate.</p></li>
+      <li><span class="n num" data-n="2">2</span><h3 data-i18n="s2t">Site visit</h3><p data-i18n="s2d">We confirm the volume, the document types and the space we need on your premises.</p></li>
+      <li><span class="n num" data-n="3">3</span><h3 data-i18n="s3t">Free on-site pilot</h3><p data-i18n="s3d">A sample batch is scanned, indexed and returned searchable before you commit.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2 data-i18n="whyTitle">Why organizations choose on-site digitization</h2>
+    <ul class="three">
+      <li><h3 data-i18n="w1t">Nothing leaves your building</h3><p data-i18n="w1d">Our team and scanners come to you. Originals stay under your control every night.</p></li>
+      <li><h3 data-i18n="w2t">Built for large volumes</h3><p data-i18n="w2d">97 specialists run production centres for financial and healthcare archives.</p></li>
+      <li><h3 data-i18n="w3t">Searchable, not just scanned</h3><p data-i18n="w3d">Every file is indexed so your staff find it by name, number or date.</p></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap" data-i18n="footer">CaptureDoc · New Maadi, Cairo</div></footer>
+
+<script>
+/* ---------- Settings: edit these before launch ---------- */
+const CONFIG = {
+  SUBMIT_URL: '',              // SendVault endpoint that receives the answers as JSON. Empty = preview mode, nothing is sent.
+  SENDVAULT_FORM_ID: '',       // SendVault form that receives the lead. Filled in by setup_health_check.py.
+  SENDVAULT_PAGE_ID: '',       // SendVault landing page the form is counted against. Filled in by setup_health_check.py.
+  SOURCE: 'health-check-ny2027',
+  SAMPLE_RATES: true,          // Set to false once the real rates below are in place.
+  PAGES: { cabinet: 10000, box: 2500, file: 500 },   // pages per unit, to be confirmed by operations
+  PAGES_PER_OPERATOR_DAY: 3000,                      // sample
+  RATE_LOW: 1.5, RATE_HIGH: 3.0,                     // EGP per page, sample
+  TEAM: [[200000, 4], [1000000, 8], [3000000, 15], [Infinity, 25]],  // [up to pages, specialists on site]
+  COMPLEXITY: { standard: 0, bound: 0.15, large: 0.25, fragile: 0.25, mixed: 0.10 },  // added effort per document type
+  SHEET_MM: 0.1, TOWER_M: 187, WORKDAYS_PER_WEEK: 5, WORKDAYS_PER_MONTH: 22
+};
+
+/* ---------- Account code from the QR link, e.g. /health-check/?c=AB12 ---------- */
+function accountCode() {
+  try {
+    const c = new URLSearchParams(location.search).get('c') || '';
+    return /^[A-Za-z0-9-]{2,40}$/.test(c) ? c : '';
+  } catch (e) { return ''; }
+}
+
+/* ---------- Estimate (pure) ---------- */
+function estimate(input, cfg) {
+  const n = v => Math.max(0, Math.floor(Number(v) || 0));
+  const pages = n(input.cabinets) * cfg.PAGES.cabinet + n(input.boxes) * cfg.PAGES.box + n(input.files) * cfg.PAGES.file;
+  const complexity = 1 + (input.types || []).reduce((sum, k) => sum + (cfg.COMPLEXITY[k] || 0), 0);
+  const team = cfg.TEAM.find(row => pages <= row[0])[1];
+  const days = pages * complexity / (cfg.PAGES_PER_OPERATOR_DAY * team);
+  const weeks = Math.max(1, Math.ceil(days / cfg.WORKDAYS_PER_WEEK));
+  const months = Math.round(days / cfg.WORKDAYS_PER_MONTH * 10) / 10;
+  const round = v => v < 100000 ? Math.round(v / 100) * 100 : Math.round(v / 10000) * 10000;
+  const heightM = pages * cfg.SHEET_MM / 1000;
+  return { pages, complexity, team, days, weeks, months,
+    low: round(pages * cfg.RATE_LOW * complexity), high: round(pages * cfg.RATE_HIGH * complexity),
+    heightM, towerPct: Math.round(heightM / cfg.TOWER_M * 100) };
+}
+
+/* ---------- Words ---------- */
+const WORDS = {
+  en: {
+    langBtn: 'العربية', brandSub: 'Document digitization',
+    eyebrow: 'Make 2027 your last year of paper', h1: 'Turn paper into answers with AI.',
+    lede: 'We digitize your documents inside your own premises. Then AI reads every page, typed or handwritten, in Arabic and English, so your team can search it, extract its data and ask it questions. Start with five questions about your documents.',
+    fact1: 'AI OCR for typed and handwritten text', fact2: 'Chat with your documents', fact3: 'Arabic and English', fact4: 'Originals never leave your site', heroAlt: 'Office staff surrounded by stacks of paper files and archive boxes', heroCta: 'Start the Health Check',
+    tab: 'Archive Health Check', tabMeta: '5 questions · 2 minutes',
+    q1: 'Your sector', secHealth: 'Healthcare', secReal: 'Real estate development', secIns: 'Insurance', secMan: 'Manufacturing', secUni: 'University or education', secLaw: 'Law firm', secOther: 'Other',
+    q2: 'How much paper do you hold?', q2hint: 'Count in the units you know. We convert them to pages.', exampleNote: 'Example figures. Replace them with yours.',
+    cab: 'Filing cabinets (4 drawers)', box: 'Archive boxes', file: 'Lever-arch files', each: n => `about ${n} pages each`,
+    q3: 'What kinds of documents?', q3hint: 'Choose all that apply.',
+    tStandard: 'Standard A4 files', tBound: 'Bound books and registers', tLarge: 'Large-format drawings', tFragile: 'Old or fragile papers', tMixed: 'Mixed sizes in one file',
+    q4: 'Must the documents stay on your premises?', oYes: 'Yes, on site only', oFlex: 'No preference', oUnsure: 'Not sure yet',
+    q5: 'When would you like to start?', sQ1: 'Jan to Mar 2027', sQ2: 'Apr to Jun 2027', sH2: 'Later in 2027', sExplore: 'Just exploring',
+    resTitle: 'Your archive today', pagesLabel: 'estimated pages', tower: m => `Cairo Tower, ${m}\u00A0m`,
+    stack: (m, pct) => `Stacked, that is about ${m} m of paper, or ${pct}% of the height of the Cairo Tower.`,
+    empty: 'Enter at least one volume to see your estimate.',
+    gateTitle: 'Get the full estimate', gateText: 'Tell us where to send it and you will see the project duration, on-site team size and budget range right away.',
+    fName: 'Full name', fOrg: 'Organization', fRole: 'Job title', fEmail: 'Work email', fPhone: 'Mobile (optional)',
+    consent: 'I agree that CaptureDoc may contact me by email and phone about document digitization services. I can unsubscribe at any time.',
+    submit: 'Show my full estimate', sending: 'Sending…',
+    errName: 'Enter your name.', errOrg: 'Enter your organization.', errEmail: 'Enter a valid email address, like name@company.com.',
+    errConsent: 'Tick the box so we may contact you.', errVolume: 'Enter at least one volume first.', errSend: 'We could not send your answers. Check your connection and try again.',
+    doneTitle: 'Your Archive Health Check', mPages: 'Estimated pages', mWeeks: 'Estimated duration (weeks)', mMonths: 'Estimated duration (months)',
+    mTeam: 'Team on your site (specialists)', mBudget: 'Budget range (EGP)',
+    indicative: 'Indicative range. The final quote follows the site visit.', sample: 'Sample rates. Replace before launch.',
+    nextTitle: 'What happens next', next1: 'We call you within one working day.', next2: 'A CaptureDoc lead visits your site to confirm the volume.', next3: 'Qualified archives get a free on-site pilot.',
+    preview: 'Preview mode. Nothing was sent. Connect the SendVault endpoint to go live.', edit: 'Change my answers',
+    stepsTitle: 'From paper to searchable in three steps',
+    s1t: 'Archive Health Check', s1d: 'Five questions size your archive and return an estimate.',
+    s2t: 'Site visit', s2d: 'We confirm the volume, the document types and the space we need on your premises.',
+    s3t: 'Free on-site pilot', s3d: 'A sample batch is scanned, indexed and returned searchable before you commit.',
+    aiEyebrow: 'Beyond scanning', aiTitle: 'AI that puts your documents to work',
+    aiSub: 'Scanning is the first step. Our AI services turn every page into information your teams can use.',
+    a1t: 'AI-powered OCR', a1d: 'Reads typewritten and handwritten text, in Arabic and English.',
+    a2t: 'Chat with your documents', a2d: 'Ask a question in plain language and get the answer with its source page.',
+    a3t: 'Automatic classification', a3d: 'Recognizes each document type and files it in the right place.',
+    a4t: 'Data extraction', a4d: 'Pulls names, numbers and dates into structured fields and sends them to your systems.',
+    a5t: 'Document validation', a5d: 'Checks every file for completeness and flags missing or expired documents.',
+    a6t: 'Smart search and summaries', a6d: 'Finds documents by meaning, not only exact words, and sums up long files in a few lines.',
+    aiPrivateT: 'Private by design', aiPrivateD: 'The AI can run on your own servers with no internet connection, so your data stays inside your organization.',
+    whyTitle: 'Why organizations choose on-site digitization',
+    w1t: 'Nothing leaves your building', w1d: 'Our team and scanners come to you. Originals stay under your control every night.',
+    w2t: 'Built for large volumes', w2d: '97 specialists run production centres for financial and healthcare archives.',
+    w3t: 'Searchable, not just scanned', w3d: 'Every file is indexed so your staff find it by name, number or date.',
+    footer: 'CaptureDoc · New Maadi, Cairo'
+  },
+  ar: {
+    langBtn: 'English', brandSub: 'رقمنة المستندات',
+    eyebrow: 'اجعل ٢٠٢٧ آخر عام للورق', h1: 'حوّل أوراقك إلى إجابات بالذكاء الاصطناعي.',
+    lede: 'نُرقمن مستنداتكم داخل مقرّكم، ثم يقرأ الذكاء الاصطناعي كل صفحة، مطبوعة أو بخط اليد، بالعربية والإنجليزية، ليبحث فيها فريقكم ويستخرج بياناتها ويسألها مباشرة. ابدأ بخمسة أسئلة عن مستنداتك.',
+    fact1: 'تعرّف ضوئي على المطبوع وخط اليد', fact2: 'تحدّث مع مستنداتك', fact3: 'بالعربية والإنجليزية', fact4: 'الأصول لا تغادر موقعكم', heroAlt: 'موظفون في مكتب تحيط بهم أكوام الملفات الورقية وصناديق الأرشيف', heroCta: 'ابدأ فحص الأرشيف',
+    tab: 'فحص صحة الأرشيف', tabMeta: '٥ أسئلة · دقيقتان',
+    q1: 'القطاع', secHealth: 'الرعاية الصحية', secReal: 'التطوير العقاري', secIns: 'التأمين', secMan: 'الصناعة', secUni: 'الجامعات والتعليم', secLaw: 'مكاتب المحاماة', secOther: 'أخرى',
+    q2: 'ما حجم الأوراق لديكم؟', q2hint: 'اذكر العدد بالوحدة التي تعرفها، ونحن نحوّلها إلى صفحات.', exampleNote: 'أرقام للتوضيح، استبدلها بأرقامك.',
+    cab: 'دواليب حفظ (٤ أدراج)', box: 'صناديق أرشيف', file: 'ملفات كلاسير (بوكس فايل)', each: n => `نحو ${n} صفحة لكل وحدة`,
+    q3: 'ما أنواع المستندات؟', q3hint: 'اختر كل ما ينطبق.',
+    tStandard: 'ملفات A4 عادية', tBound: 'دفاتر وسجلات مجلّدة', tLarge: 'لوحات ومخططات كبيرة', tFragile: 'أوراق قديمة أو هشّة', tMixed: 'مقاسات مختلفة في الملف الواحد',
+    q4: 'هل يجب أن تبقى المستندات داخل مقرّكم؟', oYes: 'نعم، داخل المقر فقط', oFlex: 'لا يشترط', oUnsure: 'لم نحدد بعد',
+    q5: 'متى تودّون البدء؟', sQ1: 'يناير – مارس ٢٠٢٧', sQ2: 'أبريل – يونيو ٢٠٢٧', sH2: 'لاحقًا في ٢٠٢٧', sExplore: 'نستكشف فقط',
+    resTitle: 'أرشيفكم اليوم', pagesLabel: 'صفحة تقريبًا', tower: m => `برج القاهرة، ${m}\u00A0م`,
+    stack: (m, pct) => `لو رُصّت هذه الأوراق فوق بعضها لبلغ ارتفاعها نحو ${m} م، أي ${pct}٪ من ارتفاع برج القاهرة.`,
+    empty: 'أدخل عددًا واحدًا على الأقل لعرض التقدير.',
+    gateTitle: 'احصل على التقدير الكامل', gateText: 'أخبرنا إلى أين نرسله، وستظهر لك فورًا مدة المشروع وحجم الفريق في موقعكم ونطاق الميزانية.',
+    fName: 'الاسم الكامل', fOrg: 'المؤسسة', fRole: 'المسمى الوظيفي', fEmail: 'البريد الإلكتروني للعمل', fPhone: 'رقم المحمول (اختياري)',
+    consent: 'أوافق على أن تتواصل معي CaptureDoc عبر البريد الإلكتروني والهاتف بخصوص خدمات رقمنة المستندات، ويمكنني إلغاء الاشتراك في أي وقت.',
+    submit: 'اعرض التقدير الكامل', sending: 'جارٍ الإرسال…',
+    errName: 'اكتب اسمك.', errOrg: 'اكتب اسم المؤسسة.', errEmail: 'اكتب بريدًا إلكترونيًا صحيحًا، مثل name@company.com.',
+    errConsent: 'ضع علامة في المربع لنتمكن من التواصل معك.', errVolume: 'أدخل حجمًا واحدًا على الأقل أولًا.', errSend: 'تعذّر إرسال إجاباتك. تحقق من الاتصال وحاول مرة أخرى.',
+    doneTitle: 'نتيجة فحص صحة الأرشيف', mPages: 'عدد الصفحات التقديري', mWeeks: 'المدة التقديرية (بالأسابيع)', mMonths: 'المدة التقديرية (بالأشهر)',
+    mTeam: 'الفريق في موقعكم (عدد الأخصائيين)', mBudget: 'نطاق الميزانية (بالجنيه المصري)',
+    indicative: 'نطاق استرشادي، والعرض النهائي يصدر بعد زيارة الموقع.', sample: 'أسعار تجريبية، تُستبدل قبل الإطلاق.',
+    nextTitle: 'الخطوات التالية', next1: 'نتصل بكم خلال يوم عمل واحد.', next2: 'يزور موقعكم أحد مسؤولي CaptureDoc لتأكيد الحجم.', next3: 'الأرشيفات المؤهلة تحصل على تجربة مجانية داخل المقر.',
+    preview: 'وضع المعاينة: لم يُرسل شيء. اربط نقطة استقبال SendVault لبدء التشغيل.', edit: 'تعديل الإجابات',
+    stepsTitle: 'من الورق إلى أرشيف قابل للبحث في ثلاث خطوات',
+    s1t: 'فحص صحة الأرشيف', s1d: 'خمسة أسئلة تحدد حجم أرشيفكم وتعطيكم تقديرًا.',
+    s2t: 'زيارة الموقع', s2d: 'نؤكد الحجم وأنواع المستندات والمساحة التي نحتاجها داخل مقرّكم.',
+    s3t: 'تجربة مجانية داخل مقرّكم', s3d: 'نمسح عيّنة ونفهرسها ونسلّمها قابلة للبحث قبل أن تلتزموا بشيء.',
+    aiEyebrow: 'ما بعد المسح الضوئي', aiTitle: 'ذكاء اصطناعي يجعل مستنداتكم تعمل لصالحكم',
+    aiSub: 'المسح الضوئي هو الخطوة الأولى. خدمات الذكاء الاصطناعي لدينا تحوّل كل صفحة إلى معلومة يستفيد منها فريقكم.',
+    a1t: 'تعرّف ضوئي بالذكاء الاصطناعي', a1d: 'يقرأ النصوص المطبوعة والمكتوبة بخط اليد، بالعربية والإنجليزية.',
+    a2t: 'تحدّث مع مستنداتك', a2d: 'اطرح سؤالك بلغتك العادية واحصل على الإجابة مع الصفحة المصدر.',
+    a3t: 'تصنيف تلقائي', a3d: 'يتعرّف على نوع كل مستند ويحفظه في مكانه الصحيح.',
+    a4t: 'استخراج البيانات', a4d: 'يستخرج الأسماء والأرقام والتواريخ إلى حقول منظّمة ويرسلها إلى أنظمتكم.',
+    a5t: 'التحقق من المستندات', a5d: 'يتأكد من اكتمال كل ملف وينبّه إلى المستندات الناقصة أو المنتهية.',
+    a6t: 'بحث ذكي وملخصات', a6d: 'يجد المستند بالمعنى لا بالكلمة المطابقة فقط، ويلخّص الملفات الطويلة في سطور قليلة.',
+    aiPrivateT: 'خصوصية من الأساس', aiPrivateD: 'يمكن تشغيل الذكاء الاصطناعي على خوادمكم دون اتصال بالإنترنت، فتبقى بياناتكم داخل مؤسستكم.',
+    whyTitle: 'لماذا تختار المؤسسات الرقمنة داخل المقر',
+    w1t: 'لا شيء يغادر مبناكم', w1d: 'فريقنا وأجهزتنا تأتي إليكم، والأصول تبقى تحت سيطرتكم كل ليلة.',
+    w2t: 'مصمَّم للأحجام الكبيرة', w2d: '٩٧ أخصائيًا يديرون مراكز إنتاج لأرشيفات مالية وصحية.',
+    w3t: 'قابل للبحث، لا مجرد صور', w3d: 'كل ملف يُفهرس ليجده موظفوكم بالاسم أو الرقم أو التاريخ.',
+    footer: 'CaptureDoc · المعادي الجديدة، القاهرة'
+  }
+};
+
+/* ---------- Page ---------- */
+const $ = id => document.getElementById(id);
+let lang = 'en';
+let done = false;
+let touched = false;
+const errors = {};
+
+function pickLang() {
+  try { const saved = localStorage.getItem('hc-lang'); if (saved === 'ar' || saved === 'en') return saved; } catch (e) {}
+  return (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+}
+const fmt = v => new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 1 }).format(v);
+const t = key => WORDS[lang][key];
+
+function readInput() {
+  const pick = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+  return {
+    sector: $('sector').value,
+    cabinets: $('cabinets').value, boxes: $('boxes').value, files: $('files').value,
+    types: Array.from(document.querySelectorAll('input[name="types"]:checked')).map(el => el.value),
+    onsite: pick('onsite'), start: pick('start')
+  };
+}
+
+function showErrors() {
+  ['name', 'org', 'email', 'consent', 'form'].forEach(k => { $('err-' + k).textContent = errors[k] ? (WORDS[lang][errors[k]] || errors[k]) : ''; });
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+  document.querySelectorAll('[data-n]').forEach(el => { el.textContent = fmt(Number(el.dataset.n)); });
+  const btn = $('lang-toggle'); btn.textContent = t('langBtn'); btn.lang = lang === 'ar' ? 'en' : 'ar';
+  $('cab-hint').textContent = t('each')(fmt(CONFIG.PAGES.cabinet));
+  $('box-hint').textContent = t('each')(fmt(CONFIG.PAGES.box));
+  $('file-hint').textContent = t('each')(fmt(CONFIG.PAGES.file));
+  $('example-note').hidden = touched;
+
+  const est = estimate(readInput(), CONFIG);
+  $('pages-out').textContent = est.pages ? '≈\u00A0' + fmt(est.pages) : fmt(0);
+  $('tower-cap').textContent = t('tower')(fmt(CONFIG.TOWER_M));
+  $('meter-fill').style.height = Math.min(100, est.towerPct) + '%';
+  $('stack-line').textContent = est.pages ? t('stack')(fmt(Math.round(est.heightM)), fmt(est.towerPct)) : t('empty');
+
+  $('d-pages').textContent = fmt(est.pages);
+  const inWeeks = est.weeks <= 10;
+  $('d-dur-label').textContent = t(inWeeks ? 'mWeeks' : 'mMonths');
+  $('d-dur').textContent = fmt(inWeeks ? est.weeks : est.months);
+  $('d-team').textContent = fmt(est.team);
+  $('d-budget').textContent = fmt(est.low) + ' – ' + fmt(est.high);
+  $('sample-badge').hidden = !CONFIG.SAMPLE_RATES;
+  $('preview-note').hidden = !!(CONFIG.SUBMIT_URL || CONFIG.SENDVAULT_FORM_ID);
+  $('view-live').hidden = done;
+  $('view-done').hidden = !done;
+  showErrors();
+  return est;
+}
+
+function sweep() {
+  const track = $('meter-track');
+  track.classList.remove('scan'); void track.offsetWidth; track.classList.add('scan');
+}
+
+$('questions').addEventListener('input', ev => {
+  if (['cabinets', 'boxes', 'files'].includes(ev.target.id)) touched = true;
+  render(); sweep();
+});
+$('questions').addEventListener('submit', ev => ev.preventDefault());
+$('lang-toggle').addEventListener('click', () => {
+  lang = lang === 'ar' ? 'en' : 'ar';
+  try { localStorage.setItem('hc-lang', lang); } catch (e) {}
+  render();
+});
+$('back').addEventListener('click', () => { done = false; render(); });
+$('hero-cta').addEventListener('click', ev => { ev.preventDefault(); $('check').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+$('contact').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const est = render();
+  const name = $('name').value.trim(), org = $('org').value.trim(), email = $('email').value.trim();
+  errors.name = name ? '' : 'errName';
+  errors.org = org ? '' : 'errOrg';
+  errors.email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'errEmail';
+  errors.consent = $('consent').checked ? '' : 'errConsent';
+  errors.form = est.pages ? '' : 'errVolume';
+  showErrors();
+  const firstBad = ['name', 'org', 'email', 'consent'].find(k => errors[k]);
+  if (firstBad) { $(firstBad).focus(); return; }
+  if (errors.form) { $('cabinets').focus(); return; }
+
+  const answers = readInput();
+  const consentAt = new Date().toISOString();
+  let url = CONFIG.SUBMIT_URL;
+  let payload = Object.assign({}, answers, {
+    source: CONFIG.SOURCE, accountCode: accountCode(), language: lang, name, organization: org, jobTitle: $('role').value.trim(), email, phone: $('phone').value.trim(),
+    consent: true, consentText: t('consent'), consentAt,
+    estimate: { pages: est.pages, weeks: est.weeks, months: est.months, team: est.team, budgetLowEGP: est.low, budgetHighEGP: est.high }
+  });
+  if (CONFIG.SENDVAULT_FORM_ID) {
+    // SendVault signup-form endpoint: email, first_name and company are form fields; everything else is kept on the submission.
+    url = '/api/public/forms/' + CONFIG.SENDVAULT_FORM_ID + '/submit';
+    payload = {
+      email, first_name: name, company: org, phone: $('phone').value.trim(), gdpr_consent: 'true',
+      _page: CONFIG.SENDVAULT_PAGE_ID, _referrer: document.referrer || '',
+      hc_job_title: $('role').value.trim(), hc_source: CONFIG.SOURCE, hc_account_code: accountCode(), hc_language: lang,
+      hc_sector: answers.sector, hc_cabinets: answers.cabinets, hc_boxes: answers.boxes, hc_files: answers.files,
+      hc_doc_types: answers.types.join(','), hc_onsite: answers.onsite, hc_start: answers.start,
+      hc_est_pages: est.pages, hc_est_weeks: est.weeks, hc_est_months: est.months, hc_est_team: est.team,
+      hc_budget_low_egp: est.low, hc_budget_high_egp: est.high, hc_consent_text: t('consent'), hc_consent_at: consentAt
+    };
+  }
+
+  if (url) {
+    const btn = $('submit'); btn.disabled = true; btn.textContent = t('sending');
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (!res.ok) {
+        let msg = '';
+        try { const j = await res.json(); msg = (j.detail && (j.detail.message || j.detail)) || ''; } catch (e) {}
+        throw new Error(typeof msg === 'string' ? msg : '');
+      }
+    } catch (e) {
+      btn.disabled = false; errors.form = (e && e.message && !/fetch|network|load/i.test(e.message)) ? e.message : 'errSend'; render(); return;
+    }
+    btn.disabled = false;
+  }
+  done = true; render();
+  $('view-done').querySelector('h2').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+});
+
+lang = pickLang();
+render();
+if (CONFIG.SENDVAULT_FORM_ID) { fetch('/api/public/forms/' + CONFIG.SENDVAULT_FORM_ID + '/view', { method: 'POST' }).catch(() => {}); }
+</script>
+</body>
+</html>
